@@ -12,6 +12,7 @@
         'security/ir.model.access.csv',
         'data/autoescuela_sequence.xml',
         'views/views.xml',
+        'report/autoescuela_report.xml',
     ],
     'application': True,
     'installable': True,
