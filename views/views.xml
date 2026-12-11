@@ -1,60 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
-    <!-- explicit list view definition -->
-<!--
-    <record model="ir.ui.view" id="autoescuela.list">
-      <field name="name">autoescuela list</field>
-      <field name="model">autoescuela.autoescuela</field>
-      <field name="arch" type="xml">
-        <tree>
-          <field name="name"/>
-          <field name="value"/>
-          <field name="value2"/>
-        </tree>
-      </field>
+    <!-- VISTAS AUTOESCUELA -->
+    <record id="view_autoescuela_tree" model="ir.ui.view">
+        <field name="name">autoescuela.autoescuela.tree</field>
+        <field name="model">autoescuela.autoescuela</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="localidad"/>
+                <field name="provincia"/>
+                <field name="contacto"/>
+            </tree>
+        </field>
     </record>
--->
 
-    <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="autoescuela.action_window">
-      <field name="name">autoescuela window</field>
-      <field name="res_model">autoescuela.autoescuela</field>
-      <field name="view_mode">tree,form</field>
+    <record id="view_autoescuela_form" model="ir.ui.view">
+        <field name="name">autoescuela.autoescuela.form</field>
+        <field name="model">autoescuela.autoescuela</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="domicilio"/>
+                            <field name="localidad"/>
+                        </group>
+                        <group>
+                            <field name="provincia"/>
+                            <field name="contacto"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Profesores">
+                            <field name="profesor_ids"/>
+                        </page>
+                        <page string="Alumnos">
+                            <field name="alumno_ids"/>
+                        </page>
+                        <page string="Exámenes">
+                            <field name="examen_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
     </record>
--->
 
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="autoescuela.action_server">
-      <field name="name">autoescuela server</field>
-      <field name="model_id" ref="model_autoescuela_autoescuela"/>
-      <field name="state">code</field>
-      <field name="code">
-        action = {
-          "type": "ir.actions.act_window",
-          "view_mode": "tree,form",
-          "res_model": model._name,
-        }
-      </field>
+    <!-- VISTAS PROFESOR -->
+    <record id="view_profesor_tree" model="ir.ui.view">
+        <field name="name">autoescuela.profesor.tree</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="autoescuela_id"/>
+                <field name="coche"/>
+                <field name="matricula"/>
+                <field name="antiguedad"/>
+            </tree>
+        </field>
     </record>
--->
 
-    <!-- Top menu item -->
-<!--
-    <menuitem name="autoescuela" id="autoescuela.menu_root"/>
--->
-    <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="autoescuela.menu_1" parent="autoescuela.menu_root"/>
-    <menuitem name="Menu 2" id="autoescuela.menu_2" parent="autoescuela.menu_root"/>
--->
-    <!-- actions -->
-<!--
-    <menuitem name="List" id="autoescuela.menu_1_list" parent="autoescuela.menu_1"
-              action="autoescuela.action_window"/>
-    <menuitem name="Server to list" id="autoescuela" parent="autoescuela.menu_2"
-              action="autoescuela.action_server"/>
--->
-  </data>
+    <record id="view_profesor_form" model="ir.ui.view">
+        <field name="name">autoescuela.profesor.form</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="dni"/>
+                            <field name="autoescuela_id"/>
+                        </group>
+                        <group>
+                            <field name="coche"/>
+                            <field name="matricula"/>
+                            <field name="incorporacion"/>
+                            <field name="antiguedad"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Alumnos">
+                            <field name="alumno_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- VISTAS ALUMNO -->
+    <record id="view_alumno_tree" model="ir.ui.view">
+        <field name="name">autoescuela.alumno.tree</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="matricula"/>
+                <field name="autoescuela_id"/>
+                <field name="profesor_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_alumno_form" model="ir.ui.view">
+        <field name="name">autoescuela.alumno.form</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="dni"/>
+                            <field name="matricula"/>
+                            <field name="domicilio"/>
+                        </group>
+                        <group>
+                            <field name="autoescuela_id"/>
+                            <field name="profesor_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Exámenes">
+                            <field name="examen_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- VISTAS EXAMEN (TREE, FORM, CALENDAR, SEARCH) -->
+    <record id="view_examen_tree" model="ir.ui.view">
+        <field name="name">autoescuela.examen.tree</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="carnet"/>
+                <field name="fecha"/>
+                <field name="clases"/>
+                <field name="precio"/>
+                <field name="aprobado"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_examen_form" model="ir.ui.view">
+        <field name="name">autoescuela.examen.form</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="alumno_id"/>
+                            <field name="carnet"/>
+                            <field name="fecha"/>
+                        </group>
+                        <group>
+                            <field name="moneda_id"/>
+                            <field name="precio"/>
+                            <field name="clases"/>
+                            <field name="aprobado"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="autoescuela_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_examen_calendar" model="ir.ui.view">
+        <field name="name">autoescuela.examen.calendar</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendario de Exámenes" date_start="fecha" color="carnet">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="carnet"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_examen_search" model="ir.ui.view">
+        <field name="name">autoescuela.examen.search</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="carnet"/>
+                <filter string="Aprobados" name="aprobados" domain="[('aprobado', '=', True)]"/>
+                <filter string="Suspensos" name="suspensos" domain="[('aprobado', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Tipo de Carnet" name="group_carnet" context="{'group_by': 'carnet'}"/>
+                    <filter string="Alumno" name="group_alumno" context="{'group_by': 'alumno_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACCIONES -->
+    <record id="action_autoescuela" model="ir.actions.act_window">
+        <field name="name">Autoescuelas</field>
+        <field name="res_model">autoescuela.autoescuela</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_profesor" model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">autoescuela.profesor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_alumno" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">autoescuela.alumno</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_examen" model="ir.actions.act_window">
+        <field name="name">Exámenes</field>
+        <field name="res_model">autoescuela.examen</field>
+        <field name="view_mode">tree,form,calendar</field>
+    </record>
+
+    <!-- MENÚS -->
+    <menuitem id="menu_autoescuela_root"
+              name="Autoescuela"
+              web_icon="autoescuela,static/description/icon.png"
+              sequence="10"/>
+
+    <menuitem id="menu_autoescuela_autoescuelas"
+              name="Autoescuelas"
+              parent="menu_autoescuela_root"
+              action="action_autoescuela"
+              sequence="10"/>
+
+    <menuitem id="menu_autoescuela_profesores"
+              name="Profesores"
+              parent="menu_autoescuela_root"
+              action="action_profesor"
+              sequence="20"/>
+
+    <menuitem id="menu_autoescuela_alumnos"
+              name="Alumnos"
+              parent="menu_autoescuela_root"
+              action="action_alumno"
+              sequence="30"/>
+
+    <menuitem id="menu_autoescuela_examenes"
+              name="Exámenes"
+              parent="menu_autoescuela_root"
+              action="action_examen"
+              sequence="40"/>
 </odoo>
