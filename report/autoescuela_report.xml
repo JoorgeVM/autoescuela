@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ACCIÓN INFORME PDF -->
+    <record id="action_report_examen_pdf" model="ir.actions.report">
+        <field name="name">Ficha de Examen (PDF)</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">autoescuela.report_examen_template</field>
+        <field name="report_file">autoescuela.report_examen_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_examen"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- ACCIÓN INFORME HTML -->
+    <record id="action_report_examen_html" model="ir.actions.report">
+        <field name="name">Ficha de Examen (HTML)</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.report_examen_template</field>
+        <field name="report_file">autoescuela.report_examen_template</field>
+        <field name="binding_model_id" ref="model_autoescuela_examen"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- PLANTILLA QWEB -->
+    <template id="report_examen_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Informe de Examen: <span t-field="o.name"/></h2>
+                        <hr/>
+                        <table class="table table-sm mt-4">
+                            <tbody>
+                                <tr>
+                                    <th>Alumno</th>
+                                    <td><span t-field="o.alumno_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>DNI del Alumno</th>
+                                    <td><span t-field="o.alumno_id.dni"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Tipo de Carnet</th>
+                                    <td><span t-field="o.carnet"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Fecha del Examen</th>
+                                    <td><span t-field="o.fecha"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Número de Clases</th>
+                                    <td><span t-field="o.clases"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Precio</th>
+                                    <td><span t-field="o.precio"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Resultado</th>
+                                    <td>
+                                        <span t-if="o.aprobado" class="badge text-bg-success">Aprobado</span>
+                                        <span t-else="" class="badge text-bg-danger">Suspenso</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
